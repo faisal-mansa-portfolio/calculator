@@ -1,0 +1,73 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>My Calculator</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="calculator">
+
+        <input type="text" id="display" readonly>
+
+        <div class="buttons">
+
+            <button class="clear" onclick="clearDisplay()">C</button>
+            <button onclick="deleteNumber()">DEL</button>
+            <button class="operator" onclick="addNumber('/')">÷</button>
+            <button class="operator" onclick="addNumber('*')">×</button>
+
+            <button onclick="addNumber('7')">7</button>
+            <button onclick="addNumber('8')">8</button>
+            <button onclick="addNumber('9')">9</button>
+            <button class="operator" onclick="addNumber('-')">−</button>
+
+            <button onclick="addNumber('4')">4</button>
+            <button onclick="addNumber('5')">5</button>
+            <button onclick="addNumber('6')">6</button>
+            <button class="operator" onclick="addNumber('+')">+</button>
+
+            <button onclick="addNumber('1')">1</button>
+            <button onclick="addNumber('2')">2</button>
+            <button onclick="addNumber('3')">3</button>
+            <button class="equal" onclick="calculate()">=</button>
+
+            <button onclick="addNumber('0')">0</button>
+            <button onclick="addNumber('.')">.</button>
+
+        </div>
+    </div>
+
+
+    <script>
+        // JavaScript: number ya operator screen par add karna
+        function addNumber(value) {
+            document.getElementById("display").value += value;
+        }
+
+        // JavaScript: screen clear karna
+        function clearDisplay() {
+            document.getElementById("display").value = "";
+        }
+
+        // JavaScript: last number delete karna
+        function deleteNumber() {
+            var display = document.getElementById("display");
+            display.value = display.value.slice(0, -1);
+        }
+
+        // JavaScript: calculation karna
+        function calculate() {
+            var display = document.getElementById("display");
+
+            try {
+                display.value = eval(display.value);
+            } catch {
+                display.value = "Error";
+            }
+        }
+    </script>
+
+</body>
+</html>
